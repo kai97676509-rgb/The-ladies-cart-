@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#db2777" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="THE LADIES CART" />
+  <title>THE LADIES CART — Women's Fashion & Lifestyle Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8f5f7; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="text-slate-800 pb-24 md:pb-8">
+
+  <!-- Top Install App Strip -->
+  <div id="installBanner" class="bg-slate-900 text-white px-4 py-2 text-xs flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span class="w-6 h-6 rounded-md bg-pink-600 flex items-center justify-center font-bold text-[11px]">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+      </span>
+      <span>Get the <b>THE LADIES CART</b> App on your phone for faster shopping!</span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button onclick="triggerAppInstall()" class="px-3 py-1 rounded-lg bg-pink-600 hover:bg-pink-500 text-white font-bold text-[11px] shadow">
+        <i class="fa-solid fa-download mr-1"></i>Install App
+      </button>
+      <button onclick="document.getElementById('installBanner').classList.add('hidden')" class="text-slate-400 hover:text-white px-1">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-pink-600 via-rose-600 to-fuchsia-700 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 cursor-pointer select-none" onclick="handleBrandTap()">
+        <div class="w-10 h-10 rounded-xl bg-white text-pink-600 flex items-center justify-center font-extrabold text-xl shadow">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-xl tracking-tight leading-none">THE LADIES CART</h1>
+          <p class="text-[11px] text-pink-100 font-medium">Trendy Fashion • Lowest Prices</p>
+        </div>
+      </div>
+
+      <!-- Desktop Search -->
+      <div class="hidden md:flex flex-1 max-w-xl mx-4 relative">
+        <input id="searchDesktop" type="text" oninput="handleSearch(this.value)" placeholder="Search Kurtis, Sarees, Footwear, Jewellery..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-slate-800 text-sm focus:outline-none shadow-inner" />
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400"></i>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <button onclick="openMyOrdersModal()" class="px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-box"></i>
+          <span class="hidden sm:inline">My Orders</span>
+          <span id="myOrdersBadge" class="bg-amber-400 text-slate-900 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+
+        <button onclick="triggerAppInstall()" id="headerInstallBtn" class="px-2.5 py-2 rounded-xl bg-amber-400 text-slate-900 hover:bg-amber-300 text-xs font-extrabold flex items-center gap-1.5 shadow transition">
+          <i class="fa-solid fa-download"></i>
+          <span class="hidden sm:inline">Install</span>
+        </button>
+
+        <button onclick="toggleCart(true)" class="relative px-3.5 py-2 rounded-xl bg-white text-pink-600 font-bold text-sm flex items-center gap-1.5 shadow hover:bg-pink-50 transition">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cartBadge" class="bg-pink-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative">
+        <input id="searchMobile" type="text" oninput="handleSearch(this.value)" placeholder="Search Kurtis, Sarees, Tops..." class="w-full pl-9 pr-4 py-2 rounded-xl text-slate-800 text-sm focus:outline-none" />
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-sm"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Strip -->
+  <div class="bg-white border-b border-pink-100 sticky top-[104px] md:top-[64px] z-30">
+    <div id="categoryBar" class="max-w-7xl mx-auto px-4 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+  </div>
+
+  <!-- Order Confirmation & WhatsApp Actions Bar -->
+  <div id="orderActionBanner" class="hidden max-w-7xl mx-auto px-4 mt-4">
+    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+      <div class="text-xs sm:text-sm text-emerald-950">
+        <p class="font-extrabold"><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Order #<span id="lastOrderIdText"></span> Confirmed!</p>
+        <p id="emailAlertStatusText" class="text-xs text-emerald-800 mt-0.5">नए ऑर्डर का अलर्ट आपके WhatsApp और Email पर भेजा जा रहा है।</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a id="ownerAlertBtn" href="#" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow">
+          <i class="fa-brands fa-whatsapp mr-1"></i>मेरा WhatsApp (Owner Alert)
+        </a>
+        <a id="customerConfirmBtn" href="#" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow">
+          <i class="fa-solid fa-paper-plane mr-1"></i>ग्राहक को Confirm भेजें
+        </a>
+        <button onclick="openMyOrdersModal()" class="px-3 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs shadow">
+          <i class="fa-solid fa-truck mr-1"></i>Track Order
+        </button>
+        <button onclick="document.getElementById('orderActionBanner').classList.add('hidden')" class="px-2.5 py-2 rounded-xl bg-white border text-slate-600 text-xs font-bold">
+          बंद करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner / Seller Dashboard -->
+  <section id="sellerPanel" class="hidden max-w-7xl mx-auto px-4 mt-6">
+    <div class="bg-white rounded-2xl border-2 border-pink-300 shadow-lg p-5 sm:p-6 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
+        <div>
+          <span class="px-2.5 py-1 text-xs font-bold bg-pink-100 text-pink-700 rounded-full">OWNER MODE ACTIVE</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-1">THE LADIES CART — Seller Hub</h2>
+          <p class="text-xs text-slate-500">Add products, manage UPI QR, Email & WhatsApp alerts, update order status, and contact customers.</p>
+        </div>
+        <button onclick="logoutSeller()" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-700">
+          <i class="fa-solid fa-right-from-bracket mr-1"></i> Exit Seller Mode
+        </button>
+      </div>
+
+      <!-- Payment QR, Email & Owner Contact Settings -->
+      <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-3">
+        <h3 class="font-extrabold text-sm text-amber-950">
+          <i class="fa-solid fa-envelope-circle-check text-pink-600 mr-1.5"></i>Your Payment QR, Email Alert & WhatsApp Settings
+        </h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Your Alert Email ID *</label>
+            <input id="sOwnerEmail" type="email" placeholder="yourname@gmail.com" class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Your UPI ID (QR / UPI Pay)</label>
+            <input id="sUpiId" type="text" placeholder="e.g. 8796138940@ybl" class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Payee / Shop Name</label>
+            <input id="sPayeeName" type="text" placeholder="THE LADIES CART" class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Your WhatsApp Number (with 91)</label>
+            <input id="sOwnerPhone" type="tel" placeholder="918796138940" class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          </div>
+        </div>
+
+        <!-- Optional EmailJS Keys for Instant Background Mail -->
+        <div class="bg-white/90 border border-amber-200 rounded-xl p-3 space-y-2">
+          <p class="text-[11px] font-bold text-slate-800">
+            <i class="fa-solid fa-gear text-pink-600 mr-1"></i>EmailJS Keys (Optional — Direct Background Email के लिए; खाली छोड़ने पर FormSubmit बैकअप इस्तेमाल होगा)
+          </p>
+          <div class="grid sm:grid-cols-3 gap-2.5">
+            <input id="sEmailjsPublicKey" type="text" placeholder="EmailJS Public Key" class="w-full px-2.5 py-1.5 rounded-lg border text-xs bg-white" />
+            <input id="sEmailjsServiceId" type="text" placeholder="EmailJS Service ID" class="w-full px-2.5 py-1.5 rounded-lg border text-xs bg-white" />
+            <input id="sEmailjsTemplateId" type="text" placeholder="EmailJS Template ID" class="w-full px-2.5 py-1.5 rounded-lg border text-xs bg-white" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3 items-center">
+          <div class="bg-white p-3 rounded-xl border border-amber-200 flex items-center gap-3">
+            <img id="qrPreviewImg" src="" alt="QR Preview" class="w-16 h-16 object-contain rounded-lg border bg-slate-50 hidden" />
+            <div class="flex-1">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Upload Your Payment QR Image (Optional)</label>
+              <input id="sQrFile" type="file" accept="image/*" onchange="handleQrUpload(this)" class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:font-bold file:bg-pink-100 file:text-pink-700 cursor-pointer" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Remote Order Alert Webhook URL (Optional)</label>
+            <input id="sWebhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+            <p class="text-[11px] text-slate-500 mt-1">Customer ke device se order aane par bhi alert bhejne ke liye optional webhook URL.</p>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="saveSellerSettings()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shadow">
+            <i class="fa-solid fa-floppy-disk mr-1"></i>Save Email, QR & Alert Settings
+          </button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Add New Product Form -->
+        <form onsubmit="addNewProduct(event)" class="bg-pink-50/60 p-4 rounded-xl border border-pink-200 space-y-3">
+          <h3 class="font-bold text-base text-pink-800"><i class="fa-solid fa-circle-plus mr-1"></i> Add New Product</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Product Title *</label>
+              <input id="pTitle" required type="text" placeholder="e.g. Floral Anarkali Kurti" class="w-full px-3 py-2 rounded-lg border text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Category *</label>
+              <select id="pCategory" class="w-full px-3 py-2 rounded-lg border text-sm bg-white">
+                <option value="Kurtis">Kurtis</option>
+                <option value="Sarees">Sarees</option>
+                <option value="Western Wear">Western Wear</option>
+                <option value="Footwear">Footwear</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Selling Price (₹) *</label>
+              <input id="pPrice" required type="number" min="1" placeholder="499" class="w-full px-3 py-2 rounded-lg border text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Original MRP (₹) *</label>
+              <input id="pMrp" required type="number" min="1" placeholder="999" class="w-full px-3 py-2 rounded-lg border text-sm bg-white" />
+            </div>
+          </div>
+
+          <!-- Photo Upload from Phone/Device + Optional URL -->
+          <div class="bg-white p-3 rounded-xl border border-pink-200 space-y-2">
+            <label class="block text-xs font-bold text-slate-700"><i class="fa-solid fa-image text-pink-600 mr-1"></i> Product Photo (Gallery / Camera)</label>
+            <input id="pFile" type="file" accept="image/*" onchange="handlePhotoUpload(this)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-pink-100 file:text-pink-700 hover:file:bg-pink-200 cursor-pointer" />
+            <input id="pImage" type="url" placeholder="Ya image link paste karein (optional)" class="w-full px-3 py-1.5 rounded-lg border text-xs bg-slate-50" />
+            <div id="photoPreviewBox" class="hidden pt-1 flex items-center gap-3">
+              <img id="photoPreviewImg" src="" alt="Preview" class="w-14 h-16 object-cover rounded-lg border" />
+              <span class="text-[11px] text-emerald-700 font-semibold"><i class="fa-solid fa-check-circle mr-1"></i>Photo ready</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">Available Sizes (Select multiple)</label>
+            <div class="flex flex-wrap gap-2" id="sizeCheckboxes">
+              <label class="px-2.5 py-1 bg-white border rounded-lg text-xs font-semibold cursor-pointer"><input type="checkbox" value="XS" class="mr-1">XS</label>
+              <label class="px-2.5 py-1 bg-white border rounded-lg text-xs font-semibold cursor-pointer"><input type="checkbox" value="S" checked class="mr-1">S</label>
+              <label class="px-2.5 py-1 bg-white border rounded-lg text-xs font-semibold cursor-pointer"><input type="checkbox" value="M" checked class="mr-1">M</label>
+              <label class="px-2.5 py-1 bg-white border rounded-lg text-xs font-semibold cursor-pointer"><input type="checkbox" value="L" checked class="mr-1">L</label>
+              <label class="px-2.5 py-1 bg-white border rounded-lg text-xs font-semibold cursor-pointer"><input type="checkbox" value="XL" checked class="mr-1">XL</label>
+              <label class="px-2.5 py-1 bg-white border rounded-lg text-xs font-semibold cursor-pointer"><input type="checkbox" value="XXL" class="mr-1">XXL</label>
+              <label class="px-2.5 py-1 bg-white border rounded-lg text-xs font-semibold cursor-pointer"><input type="checkbox" value="Free Size" class="mr-1">Free Size</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">Product Description</label>
+            <textarea id="pDesc" rows="2" placeholder="Fabric details, comfort, occasion..." class="w-full px-3 py-2 rounded-lg border text-sm bg-white"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-sm shadow">
+            <i class="fa-solid fa-upload mr-1"></i> Publish Product to Store
+          </button>
+        </form>
+
+        <!-- Customer Orders List -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col max-h-[560px]">
+          <h3 class="font-bold text-base text-slate-800 mb-3"><i class="fa-solid fa-box-open text-pink-600 mr-1"></i> Customer Orders (<span id="orderCount">0</span>)</h3>
+          <div id="ordersList" class="space-y-2.5 overflow-y-auto flex-1 pr-1 text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Customer Storefront -->
+  <main class="max-w-7xl mx-auto px-4 mt-5">
+    <!-- Promo Banner -->
+    <div class="rounded-2xl bg-gradient-to-r from-pink-100 via-rose-100 to-amber-50 border border-pink-200 p-4 sm:p-6 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full bg-pink-600 text-white text-[11px] font-bold uppercase tracking-wider">Mega Fashion Sale</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Up to 70% OFF on Women's Ethnic & Western Wear</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Free Delivery above ₹500 • Easy 7-Day Returns • Cash on Delivery Available</p>
+      </div>
+      <div class="flex gap-3 text-center">
+        <div class="bg-white px-3 py-2 rounded-xl shadow-sm border border-pink-100">
+          <p class="font-extrabold text-pink-600 text-base">100%</p>
+          <p class="text-[10px] text-slate-500 font-semibold">Quality Check</p>
+        </div>
+        <div class="bg-white px-3 py-2 rounded-xl shadow-sm border border-pink-100">
+          <p class="font-extrabold text-pink-600 text-base">COD</p>
+          <p class="text-[10px] text-slate-500 font-semibold">Available</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid Header -->
+    <div class="flex items-center justify-between mb-4">
+      <h3 id="gridHeading" class="font-extrabold text-lg text-slate-900">All Products</h3>
+      <span id="productCount" class="text-xs font-semibold text-slate-500">0 items</span>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+  </main>
+
+  <!-- Install App Instructions Modal -->
+  <div id="installGuideModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="font-extrabold text-lg text-slate-900"><i class="fa-solid fa-mobile-screen text-pink-600 mr-2"></i>Install THE LADIES CART</h3>
+        <button onclick="document.getElementById('installGuideModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-600">
+        <div class="p-3 rounded-xl bg-pink-50 border border-pink-100">
+          <p class="font-bold text-slate-900 mb-1"><i class="fa-brands fa-android text-emerald-600 mr-1.5"></i>Android (Chrome):</p>
+          <p>Upar right corner mein <b>3 dots (⋮)</b> par tap karein aur <b>"Add to Home screen"</b> ya <b>"Install app"</b> chunein.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="font-bold text-slate-900 mb-1"><i class="fa-brands fa-apple text-slate-800 mr-1.5"></i>iPhone / iPad (Safari):</p>
+          <p>Neeche <b>Share icon (↑)</b> par tap karein aur <b>"Add to Home Screen"</b> par click karein.</p>
+        </div>
+      </div>
+      <button onclick="document.getElementById('installGuideModal').classList.add('hidden')" class="w-full py-2.5 rounded-xl bg-pink-600 text-white font-bold text-sm">Got It</button>
+    </div>
+  </div>
+
+  <!-- Product Detail & Customer Review Modal -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button onclick="closeProductModal()" class="sticky top-3 float-right mr-3 mt-3 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 z-10">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modalContent" class="p-5 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- My Orders & Flipkart-style Receipt Modal -->
+  <div id="myOrdersModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900"><i class="fa-solid fa-box text-pink-600 mr-2"></i>My Orders & Delivery Status</h3>
+          <p class="text-xs text-slate-500">ऑर्डर की रसीद और डिलीवरी की स्थिति यहाँ देखें।</p>
+        </div>
+        <button onclick="closeMyOrdersModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="myOrdersContent" class="space-y-3 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer (Flipkart-style Checkout Flow) -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-black/50 flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-4 border-b flex items-center justify-between bg-pink-600 text-white">
+        <h3 class="font-extrabold text-lg"><i class="fa-solid fa-bag-shopping mr-2"></i>Shopping Cart & Checkout</h3>
+        <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <!-- Checkout Form & Price Breakdown -->
+      <div id="checkoutSection" class="border-t p-4 bg-slate-50 space-y-2.5 overflow-y-auto max-h-[65vh]">
+        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1.5 text-xs">
+          <p class="font-extrabold text-slate-800 uppercase tracking-wide text-[11px]">Price Details</p>
+          <div class="flex justify-between text-slate-600">
+            <span>Items Subtotal</span>
+            <span id="cartSubtotal" class="font-bold text-slate-800">₹0</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>Delivery Charges <span class="text-[10px] text-slate-400">(Free ₹500+)</span></span>
+            <span id="cartDeliveryFee" class="font-bold text-emerald-600">FREE</span>
+          </div>
+          <div class="border-t pt-1.5 flex justify-between font-extrabold text-sm text-slate-900">
+            <span>Total Payable Amount</span>
+            <span id="cartTotal" class="text-pink-600 text-base">₹0</span>
+          </div>
+        </div>
+
+        <input id="custName" type="text" placeholder="Your Full Name *" class="w-full px-3 py-2 rounded-lg border text-sm bg-white" />
+        <input id="custPhone" type="tel" placeholder="Mobile / WhatsApp Number *" class="w-full px-3 py-2 rounded-lg border text-sm bg-white" />
+        <textarea id="custAddress" rows="2" placeholder="Complete Delivery Address, Landmark & Pincode *" class="w-full px-3 py-2 rounded-lg border text-sm bg-white"></textarea>
+        <select id="custPayment" onchange="toggleQrPaymentBox()" class="w-full px-3 py-2 rounded-lg border text-sm bg-white font-semibold">
+          <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+          <option value="UPI / QR Payment">UPI / QR Payment (Direct to Seller)</option>
+        </select>
+
+        <!-- Seller QR Payment Box -->
+        <div id="qrPaymentBox" class="hidden p-3 rounded-xl bg-pink-50 border border-pink-200 space-y-2 text-center">
+          <p class="text-xs font-extrabold text-pink-900">Pay Direct via UPI / QR</p>
+          <img id="checkoutQrImg" src="" alt="Payment QR" class="w-36 h-36 mx-auto object-contain rounded-lg border bg-white p-1 hidden" />
+          <p id="checkoutUpiText" class="text-xs font-bold text-slate-700"></p>
+          <a id="upiPayLink" href="#" class="inline-block w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+            <i class="fa-solid fa-bolt mr-1"></i>Open UPI App to Pay
+          </a>
+          <input id="custUtr" type="text" placeholder="Payment UTR / Transaction ID (Optional)" class="w-full px-3 py-1.5 rounded-lg border text-xs bg-white" />
+        </div>
+
+        <button onclick="placeOrder()" class="w-full py-3 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-extrabold text-sm shadow-lg">
+          <i class="fa-solid fa-lock mr-1.5"></i>Place Order Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex justify-around py-2 z-40 text-xs font-semibold text-slate-600">
+    <button onclick="resetFilters()" class="flex flex-col items-center text-pink-600">
+      <i class="fa-solid fa-house text-base mb-0.5"></i>Home
+    </button>
+    <button onclick="openMyOrdersModal()" class="flex flex-col items-center">
+      <i class="fa-solid fa-box text-base mb-0.5"></i>Orders
+    </button>
+    <button onclick="toggleCart(true)" class="flex flex-col items-center">
+      <i class="fa-solid fa-cart-shopping text-base mb-0.5"></i>Cart
+    </button>
+    <button onclick="triggerAppInstall()" class="flex flex-col items-center text-amber-600">
+      <i class="fa-solid fa-download text-base mb-0.5"></i>Install
+    </button>
+  </nav>
+
+  <script>
+    // === DYNAMIC PWA MANIFEST & INSTALL SETUP ===
+    (function setupPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#db2777"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="180" fill="#ffffff">TLC</text></svg>`;
+      const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
+
+      const appleIcon = document.createElement("link");
+      appleIcon.rel = "apple-touch-icon";
+      appleIcon.href = iconUrl;
+      document.head.appendChild(appleIcon);
+
+      const manifest = {
+        name: "THE LADIES CART",
+        short_name: "LADIES CART",
+        description: "Women's Fashion & Lifestyle Shopping App",
+        start_url: window.location.href,
+        display: "standalone",
+        background_color: "#f8f5f7",
+        theme_color: "#db2777",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      document.getElementById("installBanner")?.classList.add("hidden");
+      document.getElementById("headerInstallBtn")?.classList.add("hidden");
+    });
+
+    async function triggerAppInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === "accepted") {
+          deferredPrompt = null;
+        }
+      } else {
+        document.getElementById("installGuideModal").classList.remove("hidden");
+      }
+    }
+
+    // === OWNER SECURITY PIN ===
+    const OWNER_PIN = "999057";
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+
+    function handleBrandTap() {
+      resetFilters();
+      logoTapCount += 1;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openSellerAuth();
+      }
+    }
+
+    window.addEventListener("hashchange", () => {
+      if (window.location.hash === "#owner-999057") {
+        openSellerAuth();
+      }
+    });
+
+    const CATEGORIES = ["All", "Kurtis", "Sarees", "Western Wear", "Footwear", "Accessories"];
+    const ORDER_STATUSES = ["Order Confirmed", "Packed", "Out for Delivery", "Delivered"];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "p1",
+        title: "Jaipuri Pure Cotton Printed Kurti",
+        category: "Kurtis",
+        price: 399,
+        mrp: 999,
+        image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"],
+        desc: "Soft breathable pure cotton straight kurti with traditional Jaipuri block print. Ideal for daily & office wear.",
+        reviews: [
+          { name: "Priya Sharma", rating: 5, comment: "Kapda bahut soft hai aur fitting ekdum perfect aayi!" },
+          { name: "Neha Verma", rating: 4, comment: "Color bilkul photo jaisa hai, value for money." }
+        ]
+      },
+      {
+        id: "p2",
+        title: "Banarasi Silk Zari Woven Saree",
+        category: "Sarees",
+        price: 799,
+        mrp: 1999,
+        image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80",
+        sizes: ["Free Size"],
+        desc: "Rich festive Banarasi art silk saree with matching unstitched blouse piece and intricate golden zari border.",
+        reviews: [
+          { name: "Anjali Gupta", rating: 5, comment: "Wedding function ke liye li thi, sabne tareef ki!" }
+        ]
+      },
+      {
+        id: "p3",
+        title: "Chic Floral Georgette Midi Dress",
+        category: "Western Wear",
+        price: 549,
+        mrp: 1299,
+        image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=600&q=80",
+        sizes: ["XS", "S", "M", "L"],
+        desc: "Lightweight flowy georgette midi dress with inner lining. Comfortable for outings and parties.",
+        reviews: [
+          { name: "Riya Singh", rating: 5, comment: "Super cute dress and very comfortable fabric." }
+        ]
+      },
+      {
+        id: "p4",
+        title: "Embellished Ethnic Block Heels",
+        category: "Footwear",
+        price: 499,
+        mrp: 1199,
+        image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80",
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Cushioned sole ethnic block heels designed for all-day comfort during festive occasions.",
+        reviews: []
+      }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      ownerEmail: "",
+      emailjsPublicKey: "",
+      emailjsServiceId: "",
+      emailjsTemplateId: "",
+      upiId: "8796138940@ybl",
+      payeeName: "THE LADIES CART",
+      ownerPhone: "918796138940",
+      qrImage: "",
+      webhookUrl: ""
+    };
+
+    function normalizePhone(raw, fallback = "") {
+      const digits = (raw || "").replace(/\D/g, "");
+      if (!digits) return fallback;
+      return digits.length === 10 ? "91" + digits : digits;
+    }
+
+    function calculateDeliveryFee(subtotal) {
+      if (subtotal <= 0) return 0;
+      return subtotal >= 500 ? 0 : 49;
+    }
+
+    function getEstimatedDeliveryDate() {
+      const d = new Date();
+      d.setDate(d.getDate() + 4);
+      return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    let products = JSON.parse(localStorage.getItem("tlc_products")) || DEFAULT_PRODUCTS;
+    let cart = JSON.parse(localStorage.getItem("tlc_cart")) || [];
+    let orders = JSON.parse(localStorage.getItem("tlc_orders")) || [];
+
+    const savedSettings = JSON.parse(localStorage.getItem("tlc_seller_settings")) || {};
+    let sellerSettings = {
+      ...DEFAULT_SETTINGS,
+      ...savedSettings,
+      ownerPhone: normalizePhone(savedSettings.ownerPhone, DEFAULT_SETTINGS.ownerPhone)
+    };
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let isSeller = false;
+    let selectedModalSize = "";
+    let uploadedPhotoData = "";
+    let uploadedQrData = sellerSettings.qrImage || "";
+
+    function saveData() {
+      localStorage.setItem("tlc_products", JSON.stringify(products));
+      localStorage.setItem("tlc_cart", JSON.stringify(cart));
+      localStorage.setItem("tlc_orders", JSON.stringify(orders));
+      localStorage.setItem("tlc_seller_settings", JSON.stringify(sellerSettings));
+      updateMyOrdersBadge();
+    }
+
+    function updateMyOrdersBadge() {
+      const el = document.getElementById("myOrdersBadge");
+      if (el) el.textContent = orders.length;
+    }
+
+    function loadSettingsInputs() {
+      document.getElementById("sOwnerEmail").value = sellerSettings.ownerEmail || "";
+      document.getElementById("sEmailjsPublicKey").value = sellerSettings.emailjsPublicKey || "";
+      document.getElementById("sEmailjsServiceId").value = sellerSettings.emailjsServiceId || "";
+      document.getElementById("sEmailjsTemplateId").value = sellerSettings.emailjsTemplateId || "";
+      document.getElementById("sUpiId").value = sellerSettings.upiId || "";
+      document.getElementById("sPayeeName").value = sellerSettings.payeeName || "THE LADIES CART";
+      document.getElementById("sOwnerPhone").value = sellerSettings.ownerPhone || DEFAULT_SETTINGS.ownerPhone;
+      document.getElementById("sWebhookUrl").value = sellerSettings.webhookUrl || "";
+      uploadedQrData = sellerSettings.qrImage || "";
+      const preview = document.getElementById("qrPreviewImg");
+      if (uploadedQrData) {
+        preview.src = uploadedQrData;
+        preview.classList.remove("hidden");
+      } else {
+        preview.classList.add("hidden");
+      }
+    }
+
+    function handleQrUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxSize = 600;
+          const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedQrData = canvas.toDataURL("image/jpeg", 0.85);
+          const preview = document.getElementById("qrPreviewImg");
+          preview.src = uploadedQrData;
+          preview.classList.remove("hidden");
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveSellerSettings() {
+      sellerSettings = {
+        ownerEmail: document.getElementById("sOwnerEmail").value.trim(),
+        emailjsPublicKey: document.getElementById("sEmailjsPublicKey").value.trim(),
+        emailjsServiceId: document.getElementById("sEmailjsServiceId").value.trim(),
+        emailjsTemplateId: document.getElementById("sEmailjsTemplateId").value.trim(),
+        upiId: document.getElementById("sUpiId").value.trim(),
+        payeeName: document.getElementById("sPayeeName").value.trim() || "THE LADIES CART",
+        ownerPhone: normalizePhone(document.getElementById("sOwnerPhone").value, DEFAULT_SETTINGS.ownerPhone),
+        qrImage: uploadedQrData,
+        webhookUrl: document.getElementById("sWebhookUrl").value.trim()
+      };
+      saveData();
+      updateQrPaymentBox();
+      alert("✅ Email, QR, UPI & Alert Settings Saved!");
+    }
+
+    async function sendOrderEmailAlert(order) {
+      const toEmail = (sellerSettings.ownerEmail || "").trim();
+      if (!toEmail) {
+        return { sent: false, note: "Seller Hub में Alert Email ID सेट नहीं है।" };
+      }
+
+      const itemsSummary = order.items.map(i => `${i.title} [${i.size}] x${i.qty} (₹${i.price * i.qty})`).join(" | ");
+      const plainMessage =
+        `New Order #${order.orderId} - THE LADIES CART\n` +
+        `Customer: ${order.customer}\n` +
+        `Phone: ${order.phone}\n` +
+        `Payment: ${order.payment}${order.utr ? ` (UTR: ${order.utr})` : ""}\n` +
+        `Subtotal: ₹${order.subtotal} | Delivery: ₹${order.deliveryFee} | Total: ₹${order.total}\n` +
+        `Address: ${order.address}\n` +
+        `Items: ${itemsSummary}\n` +
+        `Date: ${order.date}`;
+
+      // Option 1: EmailJS direct send when configured
+      if (
+        window.emailjs &&
+        sellerSettings.emailjsPublicKey &&
+        sellerSettings.emailjsServiceId &&
+        sellerSettings.emailjsTemplateId
+      ) {
+        try {
+          window.emailjs.init({ publicKey: sellerSettings.emailjsPublicKey });
+          await window.emailjs.send(sellerSettings.emailjsServiceId, sellerSettings.emailjsTemplateId, {
+            to_email: toEmail,
+            order_id: order.orderId,
+            customer_name: order.customer,
+            customer_phone: order.phone,
+            payment_mode: order.payment,
+            utr_code: order.utr || "N/A",
+            total_amount: `₹${order.total}`,
+            delivery_address: order.address,
+            items_list: itemsSummary,
+            message: plainMessage
+          });
+          return { sent: true, note: `Email भेजा गया: ${toEmail}` };
+        } catch (err) {
+          console.error("EmailJS error:", err);
+        }
+      }
+
+      // Option 2: FormSubmit AJAX fallback to owner's email
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `🛍️ New Order #${order.orderId} (₹${order.total}) - THE LADIES CART`,
+            order_id: order.orderId,
+            customer_name: order.customer,
+            customer_phone: order.phone,
+            payment_mode: order.payment,
+            utr: order.utr || "-",
+            total_amount: `₹${order.total}`,
+            address: order.address,
+            items: itemsSummary,
+            details: plainMessage
+          })
+        });
+        if (res.ok) {
+          return { sent: true, note: `Email अलर्ट ${toEmail} पर भेजा गया (पहली बार हो तो Inbox/Spam में Activation लिंक चेक करें)।` };
+        }
+      } catch (_) {}
+
+      return { sent: false, note: `Email भेजा नहीं जा सका (${toEmail} चेक करें)।` };
+    }
+
+    function toggleQrPaymentBox() {
+      updateQrPaymentBox();
+    }
+
+    function updateQrPaymentBox() {
+      const mode = document.getElementById("custPayment").value;
+      const box = document.getElementById("qrPaymentBox");
+      if (mode !== "UPI / QR Payment") {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const total = subtotal + calculateDeliveryFee(subtotal);
+      const qrImg = document.getElementById("checkoutQrImg");
+      const upiText = document.getElementById("checkoutUpiText");
+      const upiLink = document.getElementById("upiPayLink");
+
+      if (sellerSettings.qrImage) {
+        qrImg.src = sellerSettings.qrImage;
+        qrImg.classList.remove("hidden");
+      } else {
+        qrImg.classList.add("hidden");
+      }
+
+      if (sellerSettings.upiId) {
+        upiText.textContent = `UPI ID: ${sellerSettings.upiId} • Amount: ₹${total}`;
+        const params = new URLSearchParams({
+          pa: sellerSettings.upiId,
+          pn: sellerSettings.payeeName || "THE LADIES CART",
+          am: String(total > 0 ? total : 1),
+          cu: "INR"
+        });
+        upiLink.href = `upi://pay?${params.toString()}`;
+        upiLink.classList.remove("hidden");
+      } else {
+        upiText.textContent = sellerSettings.qrImage
+          ? `Amount to Pay: ₹${total}`
+          : "Seller ne abhi QR/UPI ID set nahi kiya hai.";
+        upiLink.classList.add("hidden");
+      }
+    }
+
+    function playOrderAlertBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (_) {}
+    }
+
+    function handlePhotoUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxWidth = 700;
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedPhotoData = canvas.toDataURL("image/jpeg", 0.75);
+          document.getElementById("photoPreviewImg").src = uploadedPhotoData;
+          document.getElementById("photoPreviewBox").classList.remove("hidden");
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = CATEGORIES.map(cat => `
+        <button onclick="selectCategory('${cat}')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+          activeCategory === cat
+            ? "bg-pink-600 text-white shadow"
+            : "bg-pink-50 text-slate-700 hover:bg-pink-100"
+        }">${cat}</button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.toLowerCase().trim();
+      document.getElementById("searchDesktop").value = val;
+      document.getElementById("searchMobile").value = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      handleSearch("");
+      renderCategories();
+    }
+
+    function getAvgRating(reviews) {
+      if (!reviews || reviews.length === 0) return "New";
+      const sum = reviews.reduce((a, b) => a + b.rating, 0);
+      return (sum / reviews.length).toFixed(1);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchSearch = p.title.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById("gridHeading").textContent = activeCategory === "All" ? "Trending Women's Collection" : activeCategory;
+      document.getElementById("productCount").textContent = `${filtered.length} items`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border"><p class="text-slate-500 font-semibold">No products found.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+        const avg = getAvgRating(p.reviews);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-100 shadow-xs hover:shadow-md transition overflow-hidden flex flex-col relative group">
+            ${isSeller ? `
+              <button onclick="deleteProduct('${p.id}')" title="Delete Product" class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-red-600 text-white text-xs shadow hover:bg-red-700">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            ` : ""}
+            <div onclick="openProductModal('${p.id}')" class="cursor-pointer aspect-[4/5] bg-slate-100 overflow-hidden relative">
+              <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <span class="absolute bottom-2 left-2 bg-white/95 px-2 py-0.5 rounded-md text-[11px] font-bold text-slate-800 shadow-xs">
+                <i class="fa-solid fa-star text-amber-400 mr-0.5"></i>${avg} (${p.reviews.length})
+              </span>
+            </div>
+            <div class="p-3 flex-1 flex flex-col justify-between">
+              <div onclick="openProductModal('${p.id}')" class="cursor-pointer">
+                <p class="text-[11px] font-semibold text-pink-600 uppercase">${p.category}</p>
+                <h4 class="font-bold text-sm text-slate-800 line-clamp-1 mt-0.5">${p.title}</h4>
+                <div class="flex items-baseline gap-1.5 mt-1.5">
+                  <span class="font-extrabold text-base text-slate-900">₹${p.price}</span>
+                  <span class="text-xs text-slate-400 line-through">₹${p.mrp}</span>
+                  <span class="text-xs font-bold text-emerald-600">${discount}% off</span>
+                </div>
+                <div class="flex flex-wrap gap-1 mt-2">
+                  ${p.sizes.map(s => `<span class="text-[10px] px-1.5 py-0.5 bg-slate-100 rounded font-semibold text-slate-600">${s}</span>`).join("")}
+                </div>
+              </div>
+              <button onclick="openProductModal('${p.id}')" class="mt-3 w-full py-2 rounded-xl bg-pink-50 hover:bg-pink-600 text-pink-700 hover:text-white font-bold text-xs transition">
+                Select Size & Buy
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      selectedModalSize = p.sizes[0] || "Free Size";
+      const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      const deliveryNote = p.price >= 500 ? "FREE Delivery" : "₹49 Delivery (Free on ₹500+)";
+
+      const modal = document.getElementById("productModal");
+      const content = document.getElementById("modalContent");
+
+      content.innerHTML = `
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="rounded-xl overflow-hidden bg-slate-100 aspect-[4/5]">
+            <img src="${p.image}" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex flex-col justify-between">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 text-xs font-bold">${p.category}</span>
+              <h2 class="text-xl font-extrabold text-slate-900 mt-2">${p.title}</h2>
+              <div class="flex items-baseline gap-2 mt-2">
+                <span class="text-2xl font-extrabold text-slate-900">₹${p.price}</span>
+                <span class="text-sm text-slate-400 line-through">₹${p.mrp}</span>
+                <span class="text-sm font-bold text-emerald-600">${discount}% OFF</span>
+              </div>
+              <p class="text-xs text-emerald-700 font-semibold mt-1"><i class="fa-solid fa-truck-fast mr-1"></i>${deliveryNote} • 7-Day Easy Return</p>
+
+              <div class="mt-4">
+                <p class="text-xs font-bold text-slate-700 mb-2">Select Size:</p>
+                <div class="flex flex-wrap gap-2" id="modalSizeBtns">
+                  ${p.sizes.map(s => `
+                    <button type="button" onclick="pickSize('${s}', this)" class="size-opt px-3.5 py-1.5 rounded-xl border-2 text-xs font-bold transition ${
+                      s === selectedModalSize ? "border-pink-600 bg-pink-50 text-pink-700" : "border-slate-200 text-slate-700"
+                    }">${s}</button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <p class="text-xs font-bold text-slate-700 mb-1">Product Details & Highlights:</p>
+                <p class="text-xs text-slate-600 leading-relaxed">${p.desc}</p>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-2.5">
+              <button onclick="addToCart('${p.id}', false)" class="py-3 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 font-extrabold text-xs sm:text-sm border border-pink-200">
+                <i class="fa-solid fa-cart-plus mr-1"></i>Add to Cart
+              </button>
+              <button onclick="addToCart('${p.id}', true)" class="py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg">
+                <i class="fa-solid fa-bolt mr-1"></i>Buy Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t">
+          <h3 class="font-extrabold text-base text-slate-900 mb-3">Customer Ratings & Reviews (${p.reviews.length})</h3>
+
+          <form onsubmit="submitReview(event, '${p.id}')" class="bg-slate-50 p-3.5 rounded-xl border mb-4 space-y-2.5">
+            <p class="text-xs font-bold text-slate-700">Write a Review:</p>
+            <div class="grid sm:grid-cols-2 gap-2">
+              <input id="revName" required type="text" placeholder="Your Name *" class="px-3 py-2 rounded-lg border text-xs bg-white" />
+              <select id="revRating" class="px-3 py-2 rounded-lg border text-xs bg-white font-bold text-amber-600">
+                <option value="5">★★★★★ (5 - Excellent)</option>
+                <option value="4">★★★★☆ (4 - Very Good)</option>
+                <option value="3">★★★☆☆ (3 - Good)</option>
+                <option value="2">★★☆☆☆ (2 - Average)</option>
+                <option value="1">★☆☆☆☆ (1 - Poor)</option>
+              </select>
+            </div>
+            <textarea id="revComment" required rows="2" placeholder="Share your experience about fabric, size & quality..." class="w-full px-3 py-2 rounded-lg border text-xs bg-white"></textarea>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">Post Review</button>
+          </form>
+
+          <div class="space-y-2.5 max-h-56 overflow-y-auto">
+            ${p.reviews.length === 0 ? `<p class="text-xs text-slate-400">No reviews yet. Be the first to review!</p>` :
+              p.reviews.map(r => `
+                <div class="p-3 rounded-xl border border-slate-100 bg-white">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-xs text-slate-800">${r.name}</span>
+                    <span class="text-xs font-bold text-amber-500">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">${r.comment}</p>
+                </div>
+              `).join("")
+            }
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+    }
+
+    function pickSize(size, btn) {
+      selectedModalSize = size;
+      document.querySelectorAll(".size-opt").forEach(el => {
+        el.classList.remove("border-pink-600", "bg-pink-50", "text-pink-700");
+        el.classList.add("border-slate-200", "text-slate-700");
+      });
+      btn.classList.remove("border-slate-200", "text-slate-700");
+      btn.classList.add("border-pink-600", "bg-pink-50", "text-pink-700");
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.add("hidden");
+    }
+
+    function submitReview(e, productId) {
+      e.preventDefault();
+      const name = document.getElementById("revName").value.trim();
+      const rating = parseInt(document.getElementById("revRating").value);
+      const comment = document.getElementById("revComment").value.trim();
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+
+      prod.reviews.unshift({ name, rating, comment });
+      saveData();
+      renderProducts();
+      openProductModal(productId);
+    }
+
+    function addToCart(productId, openCheckout = true) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find(c => c.id === productId && c.size === selectedModalSize);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: prod.id, title: prod.title, price: prod.price, image: prod.image, size: selectedModalSize, qty: 1 });
+      }
+      saveData();
+      updateCartUI();
+      closeProductModal();
+      if (openCheckout) toggleCart(true);
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveData();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryFee = calculateDeliveryFee(subtotal);
+      const totalPrice = subtotal + deliveryFee;
+
+      document.getElementById("cartBadge").textContent = totalItems;
+      document.getElementById("cartSubtotal").textContent = `₹${subtotal}`;
+      const feeEl = document.getElementById("cartDeliveryFee");
+      if (subtotal <= 0) {
+        feeEl.textContent = "₹0";
+        feeEl.className = "font-bold text-slate-600";
+      } else if (deliveryFee === 0) {
+        feeEl.textContent = "FREE";
+        feeEl.className = "font-bold text-emerald-600";
+      } else {
+        feeEl.textContent = `₹${deliveryFee}`;
+        feeEl.className = "font-bold text-amber-700";
+      }
+      document.getElementById("cartTotal").textContent = `₹${totalPrice}`;
+
+      const list = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        list.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm font-semibold">Your cart is empty!</div>`;
+        updateQrPaymentBox();
+        return;
+      }
+
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-3 p-2.5 rounded-xl border bg-white items-center">
+          <img src="${item.image}" class="w-14 h-16 object-cover rounded-lg" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-bold text-xs text-slate-800 truncate">${item.title}</h4>
+            <p class="text-[11px] text-slate-500">Size: <span class="font-bold">${item.size}</span></p>
+            <p class="font-extrabold text-xs text-pink-600 mt-0.5">₹${item.price * item.qty}</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 rounded bg-slate-100 font-bold text-xs">-</button>
+            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+            <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 rounded bg-slate-100 font-bold text-xs">+</button>
+          </div>
+        </div>
+      `).join("");
+      updateQrPaymentBox();
+    }
+
+    function toggleCart(show) {
+      const drawer = document.getElementById("cartDrawer");
+      if (show) {
+        updateQrPaymentBox();
+        drawer.classList.remove("hidden");
+      } else {
+        drawer.classList.add("hidden");
+      }
+    }
+
+    function getOwnerWaLink(order) {
+      const ownerNum = normalizePhone(sellerSettings.ownerPhone, DEFAULT_SETTINGS.ownerPhone);
+      const summary =
+        `🛍️ *New Order Alert - THE LADIES CART*\n` +
+        `Order ID: #${order.orderId}\n` +
+        `Customer: ${order.customer} (${order.phone})\n` +
+        `Payment: ${order.payment}${order.utr ? ` | UTR: ${order.utr}` : ""}\n` +
+        `Subtotal: ₹${order.subtotal ?? order.total} | Delivery: ₹${order.deliveryFee ?? 0}\n` +
+        `Total: ₹${order.total}\n` +
+        `Address: ${order.address}\n` +
+        `Items: ${order.items.map(i => `${i.title} [${i.size}] x${i.qty}`).join(", ")}`;
+      return `https://wa.me/${ownerNum}?text=${encodeURIComponent(summary)}`;
+    }
+
+    function getCustomerConfirmWaLink(order) {
+      const custNum = normalizePhone(order.phone, "");
+      const msg =
+        `Namaste ${order.customer} ji,\n` +
+        `*THE LADIES CART* mein aapka Order *#${order.orderId}* (Total: ₹${order.total}) confirm ho gaya hai.\n` +
+        `Est. Delivery: ${order.estDelivery || "3-5 days"}\n` +
+        `Payment Mode: ${order.payment}\n` +
+        `Dhanyavaad!`;
+      return `https://wa.me/${custNum}?text=${encodeURIComponent(msg)}`;
+    }
+
+    async function placeOrder() {
+      if (cart.length === 0) return alert("Your cart is empty!");
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const payment = document.getElementById("custPayment").value;
+      const utr = (document.getElementById("custUtr")?.value || "").trim();
+
+      if (!name || !phone || !address) {
+        return alert("Please fill Name, Mobile Number and Delivery Address.");
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const deliveryFee = calculateDeliveryFee(subtotal);
+      const total = subtotal + deliveryFee;
+
+      const newOrder = {
+        orderId: "TLC" + Math.floor(100000 + Math.random() * 900000),
+        customer: name,
+        phone,
+        address,
+        payment,
+        utr,
+        items: [...cart],
+        subtotal,
+        deliveryFee,
+        total,
+        status: "Order Confirmed",
+        estDelivery: getEstimatedDeliveryDate(),
+        date: new Date().toLocaleString()
+      };
+
+      orders.unshift(newOrder);
+      cart = [];
+      saveData();
+      updateCartUI();
+      renderOrders();
+      toggleCart(false);
+      playOrderAlertBeep();
+
+      if (sellerSettings.webhookUrl) {
+        try {
+          fetch(sellerSettings.webhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newOrder)
+          });
+        } catch (_) {}
+      }
+
+      const emailResult = await sendOrderEmailAlert(newOrder);
+      document.getElementById("emailAlertStatusText").textContent = emailResult.note;
+
+      document.getElementById("lastOrderIdText").textContent = newOrder.orderId;
+      document.getElementById("ownerAlertBtn").href = getOwnerWaLink(newOrder);
+      const custBtn = document.getElementById("customerConfirmBtn");
+      const custNum = normalizePhone(newOrder.phone, "");
+      if (custNum) {
+        custBtn.href = getCustomerConfirmWaLink(newOrder);
+        custBtn.classList.remove("hidden");
+      } else {
+        custBtn.classList.add("hidden");
+      }
+      document.getElementById("orderActionBanner").classList.remove("hidden");
+    }
+
+    function openMyOrdersModal() {
+      const box = document.getElementById("myOrdersContent");
+      if (orders.length === 0) {
+        box.innerHTML = `<div class="text-center py-8 text-slate-400 font-semibold">अभी कोई ऑर्डर नहीं मिला है।</div>`;
+      } else {
+        box.innerHTML = orders.map(o => {
+          const currentStatus = o.status || "Order Confirmed";
+          const stepIndex = Math.max(0, ORDER_STATUSES.indexOf(currentStatus));
+          return `
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-slate-900">Order #${o.orderId}</span>
+                  <span class="text-xs text-slate-500 ml-2">${o.date}</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">${currentStatus}</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-1 pt-1">
+                ${ORDER_STATUSES.map((st, idx) => `
+                  <div class="text-center">
+                    <div class="h-1.5 rounded-full ${idx <= stepIndex ? "bg-emerald-600" : "bg-slate-200"}"></div>
+                    <p class="text-[10px] font-bold mt-1 ${idx <= stepIndex ? "text-emerald-700" : "text-slate-400"}">${st}</p>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="text-xs text-slate-700 bg-white p-2.5 rounded-lg border space-y-1">
+                ${o.items.map(i => `<div class="flex justify-between"><span>${i.title} (${i.size}) × ${i.qty}</span><span class="font-bold">₹${i.price * i.qty}</span></div>`).join("")}
+                <div class="border-t pt-1 flex justify-between text-slate-500"><span>Delivery</span><span>${(o.deliveryFee || 0) === 0 ? "FREE" : `₹${o.deliveryFee}`}</span></div>
+                <div class="flex justify-between font-extrabold text-slate-900"><span>Total Paid / Payable</span><span class="text-pink-600">₹${o.total}</span></div>
+              </div>
+
+              <div class="flex flex-wrap justify-between text-xs text-slate-600">
+                <span><b>Deliver to:</b> ${o.customer} (${o.address})</span>
+                <span><b>Est. Delivery:</b> ${o.estDelivery || "3–5 days"}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+      document.getElementById("myOrdersModal").classList.remove("hidden");
+    }
+
+    function closeMyOrdersModal() {
+      document.getElementById("myOrdersModal").classList.add("hidden");
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const target = orders.find(o => o.orderId === orderId);
+      if (!target) return;
+      target.status = newStatus;
+      saveData();
+      renderOrders();
+    }
+
+    function openSellerAuth() {
+      if (isSeller) {
+        const panel = document.getElementById("sellerPanel");
+        loadSettingsInputs();
+        panel.classList.remove("hidden");
+        panel.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      const pin = prompt("Enter Owner Secret PIN to manage store:");
+      if (pin === OWNER_PIN) {
+        isSeller = true;
+        const panel = document.getElementById("sellerPanel");
+        loadSettingsInputs();
+        panel.classList.remove("hidden");
+        renderProducts();
+        renderOrders();
+        panel.scrollIntoView({ behavior: "smooth" });
+      } else if (pin !== null) {
+        alert("Wrong PIN! Only store owner can access Seller Hub.");
+      }
+    }
+
+    function logoutSeller() {
+      isSeller = false;
+      document.getElementById("sellerPanel").classList.add("hidden");
+      if (window.location.hash === "#owner-999057") {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      renderProducts();
+    }
+
+    function addNewProduct(e) {
+      e.preventDefault();
+      const title = document.getElementById("pTitle").value.trim();
+      const category = document.getElementById("pCategory").value;
+      const price = parseInt(document.getElementById("pPrice").value);
+      const mrp = parseInt(document.getElementById("pMrp").value);
+      const urlInput = document.getElementById("pImage").value.trim();
+      const image = uploadedPhotoData || urlInput || "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80";
+      const desc = document.getElementById("pDesc").value.trim() || "Premium quality women's fashion product from THE LADIES CART.";
+
+      const checkedSizes = Array.from(document.querySelectorAll("#sizeCheckboxes input:checked")).map(cb => cb.value);
+      const sizes = checkedSizes.length > 0 ? checkedSizes : ["Free Size"];
+
+      products.unshift({
+        id: "p" + Date.now(),
+        title,
+        category,
+        price,
+        mrp: mrp >= price ? mrp : price + 200,
+        image,
+        sizes,
+        desc,
+        reviews: []
+      });
+
+      saveData();
+      renderProducts();
+      e.target.reset();
+      uploadedPhotoData = "";
+      document.getElementById("photoPreviewBox").classList.add("hidden");
+      alert("✅ New Product Added to THE LADIES CART!");
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("Delete this product from store?")) return;
+      products = products.filter(p => p.id !== id);
+      saveData();
+      renderProducts();
+    }
+
+    function getCustomerWaLink(order) {
+      const formatted = normalizePhone(order.phone, "");
+      const msg = `Namaste ${order.customer}, THE LADIES CART se aapke Order #${order.orderId} (₹${order.total}) ke liye sampark kiya hai.`;
+      return `https://wa.me/${formatted}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderOrders() {
+      document.getElementById("orderCount").textContent = orders.length;
+      const box = document.getElementById("ordersList");
+      if (orders.length === 0) {
+        box.innerHTML = `<p class="text-slate-400">No customer orders yet.</p>`;
+        return;
+      }
+      box.innerHTML = orders.map(o => {
+        const rawPhone = (o.phone || "").replace(/\D/g, "");
+        const currentStatus = o.status || "Order Confirmed";
+        return `
+          <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-1.5">
+            <div class="flex justify-between items-center font-bold text-slate-800">
+              <span>#${o.orderId} • ${o.customer}</span>
+              <span class="text-pink-600">₹${o.total}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="text-slate-500">${o.date}</span>
+              <select onchange="updateOrderStatus('${o.orderId}', this.value)" class="px-2 py-1 rounded border bg-slate-50 font-bold text-slate-700">
+                ${ORDER_STATUSES.map(st => `<option value="${st}" ${st === currentStatus ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+            </div>
+            <p class="text-slate-600"><i class="fa-solid fa-phone mr-1"></i>${o.phone} | <b>${o.payment}</b>${o.utr ? ` (UTR: <b>${o.utr}</b>)` : ""}</p>
+            <p class="text-slate-500">${o.address}</p>
+            <div class="pt-1 border-t text-[11px] text-slate-700">
+              ${o.items.map(i => `• ${i.title} (Size: <b>${i.size}</b>) × ${i.qty}`).join("<br/>")}
+            </div>
+            <div class="pt-2 flex gap-2">
+              <a href="${getCustomerWaLink(o)}" target="_blank" class="flex-1 text-center py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">
+                <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp Customer
+              </a>
+              <a href="tel:${rawPhone}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-[11px]">
+                <i class="fa-solid fa-phone mr-1"></i>Call
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    renderCategories();
+    renderProducts();
+    updateCartUI();
+    updateMyOrdersBadge();
+    if (window.location.hash === "#owner-999057") {
+      openSellerAuth();
+    }
+  </script>
+</body>
+</html>
